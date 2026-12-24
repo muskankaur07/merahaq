@@ -4,22 +4,26 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="google-site-verification" content="googlec2345df1a1cc0d8">
-<title>Mera Haq - ਮੇਰਾ ਹੱਕ | All India Schemes</title>
+<title>Mera Haq - ਮੇਰਾ ਹੱਕ</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
 body{background:#fff7f0}
-header{background:#ff2e63;color:#fff;padding:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
-.logo{font-size:24px;font-weight:900}
-select{padding:8px 10px;border-radius:20px;border:2px solid #fff;background:#fff;color:#ff2e63;font-weight:800;outline:none;max-width:160px}
-#savedBtn{background:#fff;color:#ff2e63;border:none;padding:8px 13px;border-radius:20px;font-weight:800;cursor:pointer}
-.hero{text-align:center;padding:18px 14px}.hero h1{font-size:27px}.hero p{color:#555;margin:10px 0}
-.search{max-width:500px;margin:12px auto;display:flex;background:#fff;border-radius:30px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.1)}
+header{background:#ff2e63;color:#fff;padding:12px 10px;text-align:center}
+.logo{font-size:26px;font-weight:900}
+.lang-bar{display:flex;gap:6px;overflow-x:auto;padding:8px 6px;background:#fff;white-space:nowrap;scrollbar-width:none}
+.lang-bar::-webkit-scrollbar{display:none}
+.lang-bar button{flex:0 0 auto;border:2px solid #ffd0dc;background:#fff;color:#333;padding:8px 13px;border-radius:20px;font-weight:800;cursor:pointer;font-size:13px}
+.lang-bar button.active{background:#ff2e63;color:#fff;border-color:#ff2e63}
+.toprow{display:flex;justify-content:center;gap:8px;margin-top:8px}
+#savedBtn{background:#fff;color:#ff2e63;border:none;padding:8px 14px;border-radius:20px;font-weight:800;cursor:pointer}
+.hero{text-align:center;padding:16px 12px}.hero h1{font-size:27px}.hero p{color:#555;margin:8px 0}
+.search{max-width:500px;margin:10px auto;display:flex;background:#fff;border-radius:30px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.1)}
 .search input{flex:1;border:none;padding:13px;outline:none}.search button{background:#ff2e63;color:#fff;border:none;padding:0 18px;font-weight:800}
 .box{max-width:640px;margin:10px auto;background:#fff;border-radius:16px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,.07)}
 .box small{color:#888}.box h2{font-size:20px;margin:4px 0}
 .opts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:12px 0}
 @media(max-width:600px){.opts{grid-template-columns:1fr 1fr}}
-.opt{border:2px solid #eee;border-radius:12px;padding:12px 4px;text-align:center;font-weight:700;cursor:pointer;font-size:13px;line-height:1.4}.opt span{font-size:30px;display:block}.opt small{display:block;font-size:11px;color:#888;font-weight:400}.opt.sel{border-color:#ff2e63;background:#fff0f3}
+.opt{border:2px solid #eee;border-radius:12px;padding:12px 4px;text-align:center;font-weight:700;cursor:pointer;font-size:13px}.opt span{font-size:30px;display:block}.opt small{display:block;font-size:11px;color:#888;font-weight:400}.opt.sel{border-color:#ff2e63;background:#fff0f3}
 .btn{width:100%;background:#ff2e63;color:#fff;border:none;padding:13px;border-radius:10px;font-weight:800;font-size:15px;cursor:pointer}.btn2{background:#222;margin-top:8px}
 .tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:10px}
 .tabs button{padding:8px 12px;border-radius:20px;border:1.5px solid #ffd0dc;background:#fff;font-weight:700;cursor:pointer;font-size:13px}.tabs button.active{background:#ff2e63;color:#fff}
@@ -34,23 +38,25 @@ footer{background:#111;color:#ccc;text-align:center;padding:18px;font-size:13px}
 </style>
 </head>
 <body>
-<header><div class="logo">🇮🇳 ਮੇਰਾ ਹੱਕ</div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-<select id="langSel" onchange="setLang(this.value)">
-<option value="pa">🌾 ਪੰਜਾਬੀ - Punjabi</option>
-<option value="hi">🇮🇳 हिन्दी - Hindi</option>
-<option value="en">🌍 English</option>
-<option value="bn">🐟 বাংলা - Bengali</option>
-<option value="ta">🛕 தமிழ் - Tamil</option>
-<option value="te">🌶️ తెలుగు - Telugu</option>
-<option value="mr">🚩 मराठी - Marathi</option>
-<option value="gu">🦁 ગુજરાતી - Gujarati</option>
-<option value="kn">🌸 ಕನ್ನಡ - Kannada</option>
-<option value="ml">🥥 മലയാളം - Malayalam</option>
-<option value="or">🛕 ଓଡ଼ିଆ - Odia</option>
-<option value="as">🍵 অসমীয়া - Assamese</option>
-<option value="ur">🌙 اردو - Urdu</option>
-</select>
-<button id="savedBtn">❤️ Saved (<span id="savedCount">0</span>)</button></div></header>
+
+<header><div class="logo">🇮🇳 ਮੇਰਾ ਹੱਕ - Mera Haq</div><div class="toprow"><button id="savedBtn">❤️ Saved (<span id="savedCount">0</span>)</button></div></header>
+
+<!-- LANGUAGE BUTTONS - SAARIYAN ETHE NE - SCROLL KARO -->
+<div class="lang-bar" id="langBar">
+<button data-lang="pa" class="active">🌾 ਪੰਜਾਬੀ</button>
+<button data-lang="hi">🇮🇳 हिन्दी</button>
+<button data-lang="en">🌍 English</button>
+<button data-lang="bn">🐟 বাংলা</button>
+<button data-lang="ta">🛕 தமிழ்</button>
+<button data-lang="te">🌶️ తెలుగు</button>
+<button data-lang="mr">🚩 मराठी</button>
+<button data-lang="gu">🦁 ગુજરાતી</button>
+<button data-lang="kn">🌸 ಕನ್ನಡ</button>
+<button data-lang="ml">🥥 മലയാളം</button>
+<button data-lang="or">🛕 ଓଡ଼ିଆ</button>
+<button data-lang="as">🍵 অসমীয়া</button>
+<button data-lang="ur">🌙 اردو</button>
+</div>
 
 <div class="hero"><h1 data-i18n="hero">ਤੁਹਾਡਾ ਹੱਕ, ਤੁਹਾਡੀ ਸਕੀਮ</h1><p data-i18n="sub">2 ਮਿੰਟ ਚ ਪਤਾ ਕਰੋ - Kehri scheme tuhade layi hai?</p><div class="search"><input id="search" placeholder="Scheme labho..."><button onclick="render()" data-i18n="search">ਖੋਜੋ</button></div></div>
 
@@ -62,10 +68,8 @@ footer{background:#111;color:#ccc;text-align:center;padding:18px;font-size:13px}
 <footer>🇮🇳 ਮੇਰਾ ਹੱਕ - Mera Haq ❤️<br><span data-i18n="footer">Eh website sirf jaankari layi hai.</span></footer>
 
 <script>
-// ALL INDIA LANGUAGES - Main strings
 const T={
-pa:{hero:"ਤੁਹਾਡਾ ਹੱਕ, ਤੁਹਾਡੀ ਸਕੀਮ",sub:"2 ਮਿੰਟ ਚ ਪਤਾ ਕਰੋ - Kehri scheme tuhade layi hai?",search:"ਖੋਜੋ",all:"🏠 ਸਾਰੀਆਂ",women:"👩 ਔਰਤਾਂ",wife:"💍 ਪਤਨੀ",girl:"👧 ਕੁੜੀਆਂ",farmer:"🚜 ਕਿਸਾਨ",student:"🎓 ਵਿਦਿਆਰਥੀ",labour:"🏗️ ਮਜ਼ਦੂਰ",old:"👴 ਬਜ਼ੁਰਗ",business:"🏪 ਕਾਰੋਬਾਰ",health:"🏥 ਸਿਹਤ",footer:"Eh website sirf jaankari layi hai.",step1:"ਤੁਸੀਂ ਕੌਣ ਹੋ? 👤",step2:"ਤੁਹਾਡੀ ਉਮਰ ਕੀ ਹੈ? 🎂",step3:"ਤੁਹਾਡੀ ਮਹੀਨੇ ਦੀ ਕਮਾਈ? 💰",step4:"ਤੁਹਾਡੀ ਸਥਿਤੀ? 💍",next:"ਅੱਗੇ ਚਲੋ →",back:"← ਪਿੱਛੇ",see:"✅ ਨਤੀਜਾ ਵੇਖੋ - Tuhadiyan Schemes",check:"ਯੋਗਤਾ ਚੈੱਕ ਕਰੋ",details:"ਵੇਰਵਾ ਵੇਖੋ",eligible:"✅ Tuhadiyan schemes thalle aa gayiyan!",noSaved:"ਹਾਲੇ ਕੋਈ save ni kiti. Dil ❤️ dabbo.",
-girlWoman:"ਕੁੜੀ / ਔਰਤ",boyMan:"ਮੁੰਡਾ / ਮਰਦ",wife2:"ਪਤਨੀ / Wife",husband:"ਪਤੀ / Husband",farmer2:"ਕਿਸਾਨ",student2:"ਵਿਦਿਆਰਥੀ",labour2:"ਮਜ਼ਦੂਰ",widow:"ਵਿਧਵਾ",old2:"ਬਜ਼ੁਰਗ",business2:"ਕਾਰੋਬਾਰੀ",jobless:"ਬੇਰੋਜ਼ਗਾਰ",disabled:"ਦਿਵਿਆਂਗ",mother:"ਮਾਂ",pregnant:"ਗਰਭਵਤੀ",age1:"18 ਤੋਂ ਘੱਟ",age2:"18 - 25",age3:"26 - 35",age4:"36 - 50",age5:"51 - 60",age6:"60 ਤੋਂ ਵੱਧ",inc1:"ਕੋਈ ਕਮਾਈ ਨਹੀਂ",inc2:"₹5,000 ਤੱਕ",inc3:"₹5,000 - 10,000",inc4:"₹10,000 - 20,000",inc5:"₹20,000 - 35,000",inc6:"₹35,000 ਤੋਂ ਵੱਧ",st1:"ਵਿਆਹੀ",st2:"ਕੁਆਰੀ",st3:"ਵਿਧਵਾ",st4:"ਤਲਾਕਸ਼ੁਦਾ",st5:"SC / ST",st6:"OBC / General"},
+pa:{hero:"ਤੁਹਾਡਾ ਹੱਕ, ਤੁਹਾਡੀ ਸਕੀਮ",sub:"2 ਮਿੰਟ ਚ ਪਤਾ ਕਰੋ - Kehri scheme tuhade layi hai?",search:"ਖੋਜੋ",all:"🏠 ਸਾਰੀਆਂ",women:"👩 ਔਰਤਾਂ",wife:"💍 ਪਤਨੀ",girl:"👧 ਕੁੜੀਆਂ",farmer:"🚜 ਕਿਸਾਨ",student:"🎓 ਵਿਦਿਆਰਥੀ",labour:"🏗️ ਮਜ਼ਦੂਰ",old:"👴 ਬਜ਼ੁਰਗ",business:"🏪 ਕਾਰੋਬਾਰ",health:"🏥 ਸਿਹਤ",footer:"Eh website sirf jaankari layi hai.",step1:"ਤੁਸੀਂ ਕੌਣ ਹੋ? 👤",step2:"ਤੁਹਾਡੀ ਉਮਰ ਕੀ ਹੈ? 🎂",step3:"ਤੁਹਾਡੀ ਮਹੀਨੇ ਦੀ ਕਮਾਈ? 💰",step4:"ਤੁਹਾਡੀ ਸਥਿਤੀ? 💍",next:"ਅੱਗੇ ਚਲੋ →",back:"← ਪਿੱਛੇ",see:"✅ ਨਤੀਜਾ ਵੇਖੋ - Tuhadiyan Schemes",check:"ਯੋਗਤਾ ਚੈੱਕ ਕਰੋ",details:"ਵੇਰਵਾ ਵੇਖੋ",eligible:"✅ Tuhadiyan schemes thalle aa gayiyan!",noSaved:"ਹਾਲੇ ਕੋਈ save ni kiti. Dil ❤️ dabbo.",girlWoman:"ਕੁੜੀ / ਔਰਤ",boyMan:"ਮੁੰਡਾ / ਮਰਦ",wife2:"ਪਤਨੀ / Wife",husband:"ਪਤੀ / Husband",farmer2:"ਕਿਸਾਨ",student2:"ਵਿਦਿਆਰਥੀ",labour2:"ਮਜ਼ਦੂਰ",widow:"ਵਿਧਵਾ",old2:"ਬਜ਼ੁਰਗ",business2:"ਕਾਰੋਬਾਰੀ",jobless:"ਬੇਰੋਜ਼ਗਾਰ",disabled:"ਦਿਵਿਆਂਗ",mother:"ਮਾਂ",pregnant:"ਗਰਭਵਤੀ",age1:"18 ਤੋਂ ਘੱਟ",age2:"18 - 25",age3:"26 - 35",age4:"36 - 50",age5:"51 - 60",age6:"60 ਤੋਂ ਵੱਧ",inc1:"ਕੋਈ ਕਮਾਈ ਨਹੀਂ",inc2:"₹5,000 ਤੱਕ",inc3:"₹5,000 - 10,000",inc4:"₹10,000 - 20,000",inc5:"₹20,000 - 35,000",inc6:"₹35,000 ਤੋਂ ਵੱਧ",st1:"ਵਿਆਹੀ",st2:"ਕੁਆਰੀ",st3:"ਵਿਧਵਾ",st4:"ਤਲਾਕਸ਼ੁਦਾ",st5:"SC / ST",st6:"OBC / General"},
 hi:{hero:"आपका हक, आपकी योजना",sub:"2 मिनट में पता करें - कौनसी योजना आपके लिए है?",search:"खोजें",all:"🏠 सभी",women:"👩 महिलाएं",wife:"💍 पत्नी",girl:"👧 लड़कियां",farmer:"🚜 किसान",student:"🎓 छात्र",labour:"🏗️ मज़दूर",old:"👴 बुजुर्ग",business:"🏪 कारोबार",health:"🏥 सेहत",footer:"यह वेबसाइट सिर्फ जानकारी के लिए है।",step1:"आप कौन हैं? 👤",step2:"आपकी उम्र क्या है? 🎂",step3:"आपकी महीने की कमाई? 💰",step4:"आपकी स्थिति? 💍",next:"आगे चलें →",back:"← पीछे",see:"✅ परिणाम देखें - आपकी योजनाएं",check:"पात्रता जांचें",details:"विवरण देखें",eligible:"✅ आपकी योजनाएं नीचे आ गईं!",noSaved:"अभी कोई सेव नहीं की। दिल ❤️ दबाएं।",girlWoman:"लड़की / महिला",boyMan:"लड़का / पुरुष",wife2:"पत्नी",husband:"पति",farmer2:"किसान",student2:"छात्र",labour2:"मज़दूर",widow:"विधवा",old2:"बुजुर्ग",business2:"कारोबारी",jobless:"बेरोज़गार",disabled:"दिव्यांग",mother:"माँ",pregnant:"गर्भवती",age1:"18 से कम",age2:"18 - 25",age3:"26 - 35",age4:"36 - 50",age5:"51 - 60",age6:"60 से ज्यादा",inc1:"कोई कमाई नहीं",inc2:"₹5,000 तक",inc3:"₹5,000 - 10,000",inc4:"₹10,000 - 20,000",inc5:"₹20,000 - 35,000",inc6:"₹35,000 से ज्यादा",st1:"शादीशुदा",st2:"कुंवारी",st3:"विधवा",st4:"तलाकशुदा",st5:"SC / ST",st6:"OBC / General"},
 en:{hero:"Your Right, Your Scheme",sub:"Check in 2 minutes - Which scheme is for you?",search:"Search",all:"🏠 All",women:"👩 Women",wife:"💍 Wife",girl:"👧 Girls",farmer:"🚜 Farmers",student:"🎓 Students",labour:"🏗️ Labour",old:"👴 Elderly",business:"🏪 Business",health:"🏥 Health",footer:"This website is only for information.",step1:"Who are you? 👤",step2:"What is your age? 🎂",step3:"Your monthly income? 💰",step4:"Your status? 💍",next:"Next →",back:"← Back",see:"✅ See Result - Your Schemes",check:"Check Eligibility",details:"View Details",eligible:"✅ Your schemes are below!",noSaved:"No saved yet. Tap Heart ❤️.",girlWoman:"Girl / Woman",boyMan:"Boy / Man",wife2:"Wife",husband:"Husband",farmer2:"Farmer",student2:"Student",labour2:"Labour",widow:"Widow",old2:"Elderly",business2:"Businessman",jobless:"Unemployed",disabled:"Disabled",mother:"Mother",pregnant:"Pregnant",age1:"Below 18",age2:"18 - 25",age3:"26 - 35",age4:"36 - 50",age5:"51 - 60",age6:"Above 60",inc1:"No Income",inc2:"Up to ₹5,000",inc3:"₹5,000 - 10,000",inc4:"₹10,000 - 20,000",inc5:"₹20,000 - 35,000",inc6:"Above ₹35,000",st1:"Married",st2:"Unmarried",st3:"Widow",st4:"Divorced",st5:"SC / ST",st6:"OBC / General"},
 bn:{hero:"আপনার অধিকার, আপনার প্রকল্প",sub:"2 মিনিটে জানুন - কোন প্রকল্প আপনার জন্য?",search:"খুঁজুন",all:"🏠 সব",women:"👩 মহিলা",wife:"💍 স্ত্রী",girl:"👧 মেয়ে",farmer:"🚜 কৃষক",student:"🎓 ছাত্র",labour:"🏗️ শ্রমিক",old:"👴 বয়স্ক",business:"🏪 ব্যবসা",health:"🏥 স্বাস্থ্য",footer:"এই ওয়েবসাইট শুধু তথ্যের জন্য।",step1:"আপনি কে? 👤",step2:"আপনার বয়স কত? 🎂",step3:"আপনার মাসিক আয়? 💰",step4:"আপনার অবস্থা? 💍",next:"এগিয়ে যান →",back:"← পিছনে",see:"✅ ফলাফল দেখুন",check:"যোগ্যতা দেখুন",details:"বিস্তারিত",eligible:"✅ আপনার প্রকল্প নিচে এসে গেছে!",noSaved:"এখনো কিছু সেভ করা হয়নি। ❤️ চাপুন।",girlWoman:"মেয়ে / মহিলা",boyMan:"ছেলে / পুরুষ",wife2:"স্ত্রী",husband:"স্বামী",farmer2:"কৃষক",student2:"ছাত্র",labour2:"শ্রমিক",widow:"বিধবা",old2:"বয়স্ক",business2:"ব্যবসায়ী",jobless:"বেকার",disabled:"প্রতিবন্ধী",mother:"মা",pregnant:"গর্ভবতী",age1:"18 এর কম",age2:"18 - 25",age3:"26 - 35",age4:"36 - 50",age5:"51 - 60",age6:"60 এর বেশি",inc1:"কোনো আয় নেই",inc2:"₹5,000 পর্যন্ত",inc3:"₹5,000 - 10,000",inc4:"₹10,000 - 20,000",inc5:"₹20,000 - 35,000",inc6:"₹35,000 এর বেশি",st1:"বিবাহিত",st2:"অবিবাহিত",st3:"বিধবা",st4:"তালাকপ্রাপ্ত",st5:"SC / ST",st6:"OBC / General"},
@@ -79,13 +83,7 @@ or:{hero:"ତୁମ ହକ୍, ତୁମ ଯୋଜନା",sub:"2 ମିନିଟ
 as:{hero:"তোমাৰ অধিকাৰ, তোমাৰ আঁচনি",sub:"2 মিনিটত জানা - কোন আঁচনি তোমাৰ বাবে?",search:"বিচাৰক",all:"🏠 সকলো",women:"👩 মহিলা",wife:"💍 পত্নী",girl:"👧 ছোৱালী",farmer:"🚜 কৃষক",student:"🎓 ছাত্ৰ",labour:"🏗️ শ্ৰমিক",old:"👴 বয়সীয়াল",business:"🏪 ব্যৱসায়",health:"🏥 স্বাস্থ্য",footer:"এই ৱেবছাইট কেৱল তথ্যৰ বাবে।",step1:"তুমি কোন? 👤",step2:"তোমাৰ বয়স কিমান? 🎂",step3:"মাহিলী আয়? 💰",step4:"তোমাৰ অৱস্থা? 💍",next:"আগলৈ →",back:"← পিছলৈ",see:"✅ ফলাফল চাওক",check:"যোগ্যতা চাওক",details:"বিৱৰণ",eligible:"✅ তোমাৰ আঁচনি তলত আহি গ'ল!",noSaved:"এতিয়ালৈ একো ছেভ কৰা নাই। ❤️ টিপা।",girlWoman:"ছোৱালী / মহিলা",boyMan:"ল'ৰা / পুৰুষ",wife2:"পত্নী",husband:"স্বামী",farmer2:"কৃষক",student2:"ছাত্ৰ",labour2:"শ্ৰমিক",widow:"বিধৱা",old2:"বয়সীয়াল",business2:"ব্যৱসায়ী",jobless:"নিবনুৱা",disabled:"দিব্যাংগ",mother:"মা",pregnant:"গৰ্ভৱতী",age1:"18 তকৈ কম",age2:"18 - 25",age3:"26 - 35",age4:"36 - 50",age5:"51 - 60",age6:"60 তকৈ বেছি",inc1:"আয় নাই",inc2:"₹5,000 লৈকে",inc3:"₹5,000 - 10,000",inc4:"₹10,000 - 20,000",inc5:"₹20,000 - 35,000",inc6:"₹35,000 তকৈ বেছি",st1:"বিবাহিত",st2:"অবিবাহিত",st3:"বিধৱা",st4:"বিবাহ বিচ্ছেদ",st5:"SC / ST",st6:"OBC / General"},
 ur:{hero:"آپ کا حق، آپ کی اسکیم",sub:"2 منٹ میں جانیں - کونسی اسکیم آپ کے لیے ہے؟",search:"تلاش",all:"🏠 سب",women:"👩 خواتین",wife:"💍 بیوی",girl:"👧 لڑکیاں",farmer:"🚜 کسان",student:"🎓 طالب علم",labour:"🏗️ مزدور",old:"👴 بزرگ",business:"🏪 کاروبار",health:"🏥 صحت",footer:"یہ ویب سائٹ صرف معلومات کے لیے ہے۔",step1:"آپ کون ہیں؟ 👤",step2:"آپ کی عمر کیا ہے؟ 🎂",step3:"ماہانہ آمدنی؟ 💰",step4:"آپ کی حیثیت؟ 💍",next:"آگے →",back:"← پیچھے",see:"✅ نتیجہ دیکھیں",check:"اہلیت چیک کریں",details:"تفصیل",eligible:"✅ آپ کی اسکیمیں نیچے آ گئیں!",noSaved:"ابھی کچھ سیو نہیں کیا۔ ❤️ دبائیں۔",girlWoman:"لڑکی / عورت",boyMan:"لڑکا / مرد",wife2:"بیوی",husband:"شوہر",farmer2:"کسان",student2:"طالب علم",labour2:"مزدور",widow:"بیوہ",old2:"بزرگ",business2:"کاروباری",jobless:"بے روزگار",disabled:"معذور",mother:"ماں",pregnant:"حاملہ",age1:"18 سے کم",age2:"18 - 25",age3:"26 - 35",age4:"36 - 50",age5:"51 - 60",age6:"60 سے زیادہ",inc1:"کوئی آمدنی نہیں",inc2:"₹5,000 تک",inc3:"₹5,000 - 10,000",inc4:"₹10,000 - 20,000",inc5:"₹20,000 - 35,000",inc6:"₹35,000 سے زیادہ",st1:"شادی شدہ",st2:"غیر شادی شدہ",st3:"بیوہ",st4:"طلاق شدہ",st5:"SC / ST",st6:"OBC / General"}
 };
-// Emoji matlab naal - har option da emoji ohde kaam da
-const EMOJI={
-girlWoman:["👧","Kudi / Aurat - Girl"],boyMan:["👦","Munda / Man"],wife2:["💍","Patni - Wife - Shaadi"],husband:["👨‍👩‍👧","Pati - Husband - Parivar"],farmer2:["🚜","Kisan - Tractor - Kheti"],student2:["🎓","Student - Padhai - School"],labour2:["🏗️","Mazdoor - Building - Kaam"],widow:["🖤","Vidhwa - Akeli Aurat"],old2:["👴","Buzurg - Dada/Dadi"],business2:["🏪","Business - Dukan"],jobless:["😔","Berozgar - Naukri ni"],disabled:["♿","Divyang - Wheelchair"],mother:["🤱","Maa - Bacha"],pregnant:["🤰","Garbhvati - Baby aan wala"],
-age1:["🧒","Bacha"],age2:["🧑","Jawan"],age3:["👩","30 wali"],age4:["👨","40 wali"],age5:["👵","50 wali"],age6:["👴","Buzurg"],
-inc1:["😔","Koi kamai ni"],inc2:["💰","Thodi kamai"],inc3:["💰","Ghat kamai"],inc4:["💰💰","Medium"],inc5:["💰💰","Changi"],inc6:["💰💰💰","Vadh kamai"],
-st1:["💍","Viyahi"],st2:["💃","Kuara"],st3:["🖤","Vidhwa"],st4:["💔","Talaq"],st5:["📜","SC/ST"],st6:["📜","OBC/General"]
-};
+const EMOJI={girlWoman:["👧","Kudi / Aurat"],boyMan:["👦","Munda / Man"],wife2:["💍","Patni - Shaadi"],husband:["👨‍👩‍👧","Pati - Parivar"],farmer2:["🚜","Kisan - Tractor"],student2:["🎓","Student - Padhai"],labour2:["🏗️","Mazdoor - Building"],widow:["🖤","Vidhwa"],old2:["👴","Buzurg"],business2:["🏪","Business - Dukan"],jobless:["😔","Berozgar"],disabled:["♿","Divyang"],mother:["🤱","Maa - Bacha"],pregnant:["🤰","Garbhvati - Baby"],age1:["🧒","Bacha"],age2:["🧑","Jawan"],age3:["👩","30 wali"],age4:["👨","40 wali"],age5:["👵","50 wali"],age6:["👴","Buzurg"],inc1:["😔","Koi kamai ni"],inc2:["💰","Thodi"],inc3:["💰","Ghat"],inc4:["💰💰","Medium"],inc5:["💰💰","Changi"],inc6:["💰💰💰","Vadh"],st1:["💍","Viyahi"],st2:["💃","Kuara"],st3:["🖤","Vidhwa"],st4:["💔","Talaq"],st5:["📜","SC/ST"],st6:["📜","OBC/General"]};
 const IMG="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=600";
 const S=[
 ["ladli","girl women","ਲਾਡਲੀ","लाडली","Ladli","Kudiyan layi.","बेटियों के लिए।","For girls.","₹1,00,000"],
@@ -115,13 +113,13 @@ const S=[
 ["skill","student business","ਸਕਿੱਲ ਇੰਡੀਆ","स्किल इंडिया","Skill India","Student / Business layi.","छात्र / बिज़नेस के लिए।","For student / business.","Free"],
 ["berozgar","business","ਬੇਰੋਜ਼ਗਾਰ ਭੱਤਾ","बेरोज़गार भत्ता","Berozgar Bhatta","Berozgar layi.","बेरोज़गार के लिए।","For unemployed.","₹2,500"]
 ];
-// Person -> Scheme filter mapping - End ch ohi diyan schemes
 const MAP={girlWoman:"women",boyMan:"all",wife2:"wife",husband:"all",farmer2:"farmer",student2:"student",labour2:"labour",widow:"women",old2:"old",business2:"business",jobless:"business",disabled:"health",mother:"women",pregnant:"wife"};
 let lang=localStorage.getItem('mh_lang')||'pa',saved=JSON.parse(localStorage.getItem('mh_saved')||'[]'),filter='all',showSaved=false,step=1,sel={};
-function setLang(l){lang=l;localStorage.setItem('mh_lang',l);document.getElementById('langSel').value=l;let d=T[lang]||T['en'];document.querySelectorAll('[data-i18n]').forEach(e=>{if(d[e.dataset.i18n])e.textContent=d[e.dataset.i18n];});renderWizard();render();}
+function setLang(l){lang=l;localStorage.setItem('mh_lang',l);document.querySelectorAll('#langBar button').forEach(b=>b.classList.toggle('active',b.dataset.lang===l));let d=T[lang]||T['en'];document.querySelectorAll('[data-i18n]').forEach(e=>{if(d[e.dataset.i18n])e.textContent=d[e.dataset.i18n];});renderWizard();render();}
+document.querySelectorAll('#langBar button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
 function renderWizard(){let d=T[lang]||T['en'];document.getElementById('stepLabel').textContent=`Step ${step} / 4`;document.getElementById('stepTitle').textContent=step===1?d.step1:step===2?d.step2:step===3?d.step3:d.step4;let o=step===1?[['girlWoman'],['boyMan'],['wife2'],['husband'],['mother'],['pregnant'],['farmer2'],['student2'],['labour2'],['widow'],['old2'],['business2'],['jobless'],['disabled']]:step===2?[['age1'],['age2'],['age3'],['age4'],['age5'],['age6']]:step===3?[['inc1'],['inc2'],['inc3'],['inc4'],['inc5'],['inc6']]:[['st1'],['st2'],['st3'],['st4'],['st5'],['st6']];document.getElementById('opts').innerHTML=o.map(x=>{let k=x[0],em=EMOJI[k]||["✨",""];return `<div class="opt ${sel[step]===k?'sel':''}" onclick="pick(${step},'${k}',this)"><span>${em[0]}</span>${d[k]||k}<small>${em[1]}</small></div>`}).join('');document.getElementById('nextBtn').textContent=step===4?d.see:d.next;document.getElementById('backBtn').textContent=d.back;document.getElementById('backBtn').style.display=step===1?'none':'block';}
 function pick(s,v,el){sel[s]=v;document.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));el.classList.add('sel');}
-function nextStep(){if(step<4){step++;renderWizard();}else{let person=sel[1]||'all';let related=MAP[person]||'all';filter=related;showSaved=false;document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.f===related));alert((T[lang]||T['en']).eligible);render();document.getElementById('cards').scrollIntoView({behavior:'smooth'});}}
+function nextStep(){if(step<4){step++;renderWizard();}else{let person=sel[1]||'all';filter=MAP[person]||'all';showSaved=false;document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.f===filter));alert((T[lang]||T['en']).eligible);render();document.getElementById('cards').scrollIntoView({behavior:'smooth'});}}
 function prevStep(){if(step>1){step--;renderWizard();}}
 function render(){let q=(document.getElementById('search').value||'').toLowerCase();let ti=lang==='pa'?2:lang==='hi'?3:4,di=lang==='pa'?5:lang==='hi'?6:7;let list=S.filter(s=>{if(showSaved&&!saved.includes(s[0]))return false;if(filter!=='all'&&!s[1].includes(filter))return false;if(q&&!(s[ti]||'').toLowerCase().includes(q))return false;return true;});let b=document.getElementById('cards');let d=T[lang]||T['en'];if(list.length===0){b.innerHTML=`<div style="grid-column:1/-1;text-align:center;padding:30px;color:#888">❤️ ${d.noSaved}</div>`;return;}b.innerHTML=list.map(s=>{let is=saved.includes(s[0]);return `<div class="card"><button class="heart" onclick="toggle('${s[0]}',this)">${is?'❤️':'🤍'}</button><img src="${IMG}"><div class="card-body"><h3>${s[ti]||s[4]}</h3><p>${s[di]||s[7]}</p><div class="amt">${s[8]}</div><div class="flex"><button class="sbtn" style="background:#ff2e63;color:#fff" onclick="alert('${d.eligible}')">${d.check}</button><button class="sbtn" style="background:#eee" onclick="alert('${s[di]||s[7]}')">${d.details}</button></div></div></div>`}).join('');document.getElementById('savedCount').textContent=saved.length;}
 function toggle(id,btn){if(saved.includes(id)){saved=saved.filter(x=>x!==id);btn.textContent='🤍';}else{saved.push(id);btn.textContent='❤️';}localStorage.setItem('mh_saved',JSON.stringify(saved));document.getElementById('savedCount').textContent=saved.length;}
